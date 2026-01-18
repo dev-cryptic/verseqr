@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- <link rel="stylesheet" href="index.css" /> -->
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"/>
+    <link rel="icon" href="./images/demo_squid.png" />
+
+    <title>QR-Verse - Image QR</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background: #f9f9f9;
+}
+
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h1 {
+    color: #333;
+}
+
+h3 {
+    color: #444;
+    margin-top: 20px;
+}
+
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tab-button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #6000c1;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.tab-button a {
+    color: white;
+    text-decoration: none;
+}
+
+.tab-button.active {
+    background: #4b0096;
+}
+
+.form-group {
+    margin: 15px 0;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="file"],
+select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.generate-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #6000c1, #4b0096);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s;
+    width: 100%;
+}
+
+.generate-btn:hover {
+    transform: scale(1.03);
+}
+
+#code-preview {
+    margin: 20px 0;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+    width: 300px;
+    height: 300px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Tooltip styling (optional but clean) */
+.tooltip {
+    font-size: 14px;
+    color: #555;
+    margin-top: 10px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .tab-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .tab-button {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input,
+    select {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .generate-btn {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    canvas {
+        max-width: 200px;
+        height: auto;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div style="width: 60%; margin: 0 auto">
+
+    <!-- HEADER -->
+    <div class="center">
+        <h1>QR-Verse</h1>
+    </div>
+
+    <br />
+
+    <!-- NAVIGATION BUTTONS (SAME AS MAIN PAGE) -->
+    <div class="tab-buttons center">
+
+        <a href="index.html">
+            <button class="tab-button">URL</button>
+        </a>
+
+        <button class="tab-button active">Image QR</button>
+
+        <a href="index.html#vcard">
+            <button class="tab-button">vCard</button>
+        </a>
+
+        <a href="index.html#text">
+            <button class="tab-button">Text</button>
+        </a>
+
+        <a href="index.html#email">
+            <button class="tab-button">Email</button>
+        </a>
+
+        <a href="index.html#sms">
+            <button class="tab-button">SMS</button>
+        </a>
+
+        <a href="index.html#wifi">
+            <button class="tab-button">Wi-Fi</button>
+        </a>
+
+        <a href="index.html#upi">
+            <button class="tab-button">UPI</button>
+        </a>
+
+    </div>
+
+    <br /><br />
+
+    <!-- IMAGE QR SECTION -->
+
+    <h3>Generate QR Code Embedded Inside Image</h3>
+
+    <label>Image File (optional):</label>
+    <input type="file" id="imageLoader" name="imageLoader" />
+
+    <p>
+        Works better for square images (use an
+        <a href="https://www.online-image-editor.com/">editor</a> as needed).
+    </p>
+
+    <div class="center">
+        <canvas id="imageCanvas"></canvas>
+    </div>
+
+    <label>URL*:</label>
+    <input class="w3-input" id="text" type="text" placeholder="https://example.com" />
+
+    <br />
+
+    <div class="tooltip">
+        Bit size:
+        <span class="tooltiptext">
+            Larger sizes hide more of the image, but are easier to scan.
+        </span>
+        <span id="printSize"></span>
+    </div>
+
+    <br />
+
+    <div class="slidecontainer">
+        <input
+            type="range"
+            min="10"
+            max="100"
+            value="30"
+            class="slider"
+            id="radiusSize"
+        />
+    </div>
+
+    <br />
+
+    <div class="tooltip">
+        Error Correction:
+        <span class="tooltiptext">
+            Higher level makes bigger QR but more reliable.
+        </span>
+        <span id="printCorrection"></span>
+    </div>
+
+    <br />
+
+    <div class="slidecontainer">
+        <input
+            type="range"
+            min="1"
+            max="3"
+            value="3"
+            class="slider"
+            id="errorCorrection"
+        />
+    </div>
+
+    <br />
+
+    <div class="tooltip">
+        Border Size:
+        <span class="tooltiptext">
+            Size of white border around QR code.
+        </span>
+        <span id="printBorderSize"></span>
+    </div>
+
+    <br />
+
+    <div class="slidecontainer">
+        <input
+            type="range"
+            min="0"
+            max="5"
+            value="0"
+            class="slider"
+            id="borderSize"
+        />
+    </div>
+    <div class="form-group">
+    <label>Select QR Quality:</label>
+    <select id="qrQuality">
+        <option value="normal">Normal</option>
+        <option value="4k">4K</option>
+    </select>
+</div>
+
+
+    <br />
+
+    <input type="checkbox" id="whitebackground" name="whitebackground"/>
+    <label for="whitebackground">White background</label>
+
+    <br /><br />
+
+    <div class="center">
+        <button
+            class="w3-button w3-white w3-border w3-border-blue"
+            onclick="makeCode()"
+        >
+            Generate QR code
+        </button>
+    </div>
+
+    <br />
+
+    <div class="center">
+        <canvas id="myCanvas"></canvas>
+    </div>
+
+    <br />
+
+    <div class="center">
+        <button
+            class="w3-button w3-white w3-border w3-border-blue"
+            onclick="download()"
+        >
+            Download PNG
+        </button>
+    </div>
+
+    <br />
+
+</div>
+
+<a id="link"></a>
+
+<div id="qrcode" style="display: none"></div>
+
+<script src="qr.js"></script>
+<script src="script1.js"></script>
+
+</body>
+</html>

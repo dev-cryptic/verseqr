@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>QR-Verse</h1>
+
+    <div class="tab-buttons">
+        <button class="tab-button active" onclick="openTab('url')">URL</button>
+
+        <!-- UPDATED IMAGE QR BUTTON -->
+        <button class="tab-button" ><a href="imageqr.html">Image QR</a></button>
+
+        <button class="tab-button" onclick="openTab('vcard')">vCard</button>
+        <button class="tab-button" onclick="openTab('text')">Text</button>
+        <button class="tab-button" onclick="openTab('email')">Email</button>
+        <button class="tab-button" onclick="openTab('sms')">SMS</button>
+        <button class="tab-button" onclick="openTab('wifi')">Wi-Fi</button>
+        <button class="tab-button" onclick="openTab('upi')">UPI</button>
+    </div>
+
+    <div class="form-group">
+        <label>Select Foreground Color:</label>
+        <input type="color" id="qr-foreground" value="#000000">
+    </div>
+
+    <div class="form-group">
+        <label>Select Background Color:</label>
+        <input type="color" id="qr-background" value="#ffffff">
+    </div>
+
+
+    <!-- URL QR SECTION -->
+    <div id="url" class="form-section active">
+        <div class="form-group">
+            <label>Enter URL:</label>
+            <input type="text" id="url-input" placeholder="https://example.com">
+        </div>
+
+        <button class="generate-btn" onclick="generateQRCode('url')">
+            Generate QR Code
+        </button>
+    </div>
+
+
+    <!-- ===== ONLY THIS IMAGE QR SECTION IS CHANGED ===== -->
+
+    <div id="imageQR" class="form-section">
+
+        <h3>Embed QR inside Image</h3>
+
+        <div class="form-group">
+            <label>Enter URL for QR Code:</label>
+            <input type="text" id="styled-url" placeholder="https://example.com">
+        </div>
+
+        <div class="form-group">
+            <label>Upload Background Image:</label>
+            <input type="file" id="styled-bg" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label>Bit Size (QR Density):</label>
+            <input type="range" id="bit-size" min="6" max="20" value="10">
+            <span id="bit-size-val">10</span>
+        </div>
+
+        <div class="form-group">
+            <label>Error Correction:</label>
+            <select id="styled-correction">
+                <option value="L">Low</option>
+                <option value="M">Medium</option>
+                <option value="H" selected>High</option>
+            </select>
+        </div>
+
+        <button class="generate-btn" onclick="generateQRCode('imageStyled')">
+            Generate Embedded QR
+        </button>
+
+    </div>
+
+    <!-- ===== IMAGE QR SECTION END ===== -->
+
+
+    <!-- VCARD SECTION -->
+    <div id="vcard" class="form-section">
+        <h2>Generate vCard QR Code</h2>
+
+        <input type="text" id="vcard-name" placeholder="Full Name">
+        <input type="text" id="vcard-phone" placeholder="Phone Number">
+        <input type="email" id="vcard-email" placeholder="Email Address">
+
+        <button class="generate-btn" onclick="generateQRCode('vcard')">
+            Generate vCard QR Code
+        </button>
+    </div>
+
+
+    <!-- TEXT QR -->
+    <div id="text" class="form-section">
+        <textarea id="text-input" placeholder="Enter your text"></textarea>
+
+        <button class="generate-btn" onclick="generateQRCode('text')">
+            Generate QR Code
+        </button>
+    </div>
+
+
+    <!-- EMAIL QR -->
+    <div id="email" class="form-section">
+        <input type="email" id="email-address" placeholder="Email Address">
+        <input type="text" id="email-subject" placeholder="Subject">
+
+        <button class="generate-btn" onclick="generateQRCode('email')">
+            Generate QR Code
+        </button>
+    </div>
+
+
+    <!-- SMS QR -->
+    <div id="sms" class="form-section">
+        <input type="text" id="sms-number" placeholder="Phone Number">
+        <textarea id="sms-message" placeholder="Message"></textarea>
+
+        <button class="generate-btn" onclick="generateQRCode('sms')">
+            Generate QR Code
+        </button>
+    </div>
+
+
+    <!-- WIFI QR -->
+    <div id="wifi" class="form-section">
+        <input type="text" id="wifi-ssid" placeholder="Wi-Fi Network Name">
+        <input type="password" id="wifi-password" placeholder="Wi-Fi Password">
+
+        <select id="wifi-security">
+            <option value="WPA">WPA/WPA2</option>
+            <option value="WEP">WEP</option>
+            <option value="none">None</option>
+        </select>
+
+        <button class="generate-btn" onclick="generateQRCode('wifi')">
+            Generate QR Code
+        </button>
+    </div>
+
+
+    <!-- UPI QR -->
+    <div id="upi" class="form-section">
+        <input type="text" id="upi-id" placeholder="example@upi">
+
+        <button class="generate-btn" onclick="generateQRCode('upi')">
+            Generate UPI QR Code
+        </button>
+    </div>
+
+
+    <!-- SIZE AND LOGO (GLOBAL FEATURES) -->
+    <div class="form-group">
+        <label>Select QR Code Size:</label>
+        <select id="qr-size">
+            <option value="normal">Normal</option>
+            <option value="4k">4K</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Upload Logo for QR Code:</label>
+        <input type="file" id="logo-upload" accept="image/*" onchange="handleLogoUpload(event)">
+    </div>
+
+    <div id="code-preview"></div>
+
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.4.4/qrcode.min.js"></script>
+
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script> -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
